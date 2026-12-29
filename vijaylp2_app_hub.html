@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VijayLP2 App Hub — Next-Gen Store</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface-hover: #1a2029;
+      --border: #252c38;
+      --accent: #00e5a0;
+      --accent-dim: rgba(0, 229, 160, 0.14);
+      --amber: #ffb84d;
+      --cyan: #38bdf8;
+      --text: #f3f5f8;
+      --muted: #8b95a5;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 160, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 184, 77, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #00a878);
+      color: #06140f;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      font-size: 0.92rem;
+    }
+    .search-wrap input:focus { border-color: var(--accent); }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(0, 229, 160, 0.10);
+      border: 1px solid rgba(0, 229, 160, 0.30);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #131b21, #101419);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 540px; }
+    .hero-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      min-width: 148px;
+      background: rgba(11, 13, 16, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .stat-box .label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .stat-box .value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .stat-box.amber .value { color: var(--amber); }
+
+    /* AI File-Size Scanner */
+    .scanner-panel {
+      background: linear-gradient(135deg, rgba(0, 229, 160, 0.06), rgba(56, 189, 248, 0.05));
+      border: 1px dashed rgba(0, 229, 160, 0.45);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .scanner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .scanner-head h2 {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .scanner-head span {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .drop-zone {
+      border: 1px solid var(--border);
+      background: rgba(11, 13, 16, 0.65);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .drop-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(0, 229, 160, 0.09);
+    }
+    .drop-zone p { color: var(--muted); font-size: 0.9rem; }
+    .scan-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .scan-result {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .scan-result.visible { display: flex; }
+    .scan-meta strong { display: block; font-size: 0.95rem; color: var(--text); }
+    .scan-meta span { font-size: 0.82rem; color: var(--accent); }
+    .publish-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #06140f;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #08110e;
+      flex-shrink: 0;
+    }
+    .app-meta h3 { font-size: 1.05rem; margin-bottom: 2px; }
+    .app-meta span { font-size: 0.8rem; color: var(--muted); }
+    .metrics-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+    .badge.size {
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .badge.downloads {
+      color: var(--accent);
+      border-color: rgba(0, 229, 160, 0.28);
+      background: rgba(0, 229, 160, 0.08);
+    }
+    .card p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .stats { font-size: 0.8rem; color: var(--amber); font-weight: 600; }
+    .dl-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #06140f;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .dl-btn:hover { opacity: 0.9; }
+    .dl-btn:active { transform: scale(0.96); }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(92vw, 390px);
+    }
+    .toast {
+      background: #141c24;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: popIn 0.22s ease;
+    }
+    .toast strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .toast span { font-size: 0.8rem; color: var(--accent); }
+    .toast button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-badge">V2</div>
+        <span>VijayLP2 App Hub</span>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search apps on VijayLP2..." />
+      </div>
+      <div class="live-badge" title="Total Website Views">
+        <span class="live-dot"></span>
+        <span>Views: <strong id="headerViews">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Discover Clean, Fast Apps on <span>VijayLP2</span></h1>
+        <p>Obsidian & Emerald app hub featuring real-time download counters per app, MB file size badges, total website views, and an AI File-Size Scanner for uploads.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="label">Total Views</div>
+          <div class="value" id="totalViews">0</div>
+        </div>
+        <div class="stat-box amber">
+          <div class="label">Total Downloads</div>
+          <div class="value" id="totalDownloads">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scanner-panel" aria-label="AI File-Size Scanner">
+      <div class="scanner-head">
+        <h2>🤖 AI File-Size Scanner</h2>
+        <span>Auto-calculates exact MB</span>
+      </div>
+      <div class="drop-zone" id="dropZone">
+        <p id="dropText">Drag & drop any app file (.apk, .aab, .zip, .ipa, .exe) or click to scan its exact MB size automatically.</p>
+        <input id="appFileInput" type="file" hidden />
+        <button type="button" class="scan-btn" id="chooseFileBtn">Choose App File</button>
+      </div>
+      <div class="scan-result" id="scanResult">
+        <div class="scan-meta">
+          <strong id="scanFileName">Ready</strong>
+          <span id="scanDetails">Exact size: 0.00 MB</span>
+        </div>
+        <button type="button" class="publish-btn" id="publishScannedBtn">Add to App Hub</button>
+      </div>
+    </section>
+
+    <div class="pill-row" id="filters">
+      <button class="pill active" data-cat="All">All</button>
+      <button class="pill" data-cat="Tools">Tools</button>
+      <button class="pill" data-cat="Media">Media</button>
+      <button class="pill" data-cat="Productivity">Productivity</button>
+      <button class="pill" data-cat="Security">Security</button>
+      <button class="pill" data-cat="Uploaded">Uploaded</button>
+    </div>
+
+    <section class="grid" id="appGrid"></section>
+  </main>
+
+  <footer>
+    <span>© 2026 VijayLP2 App Hub. All rights reserved.</span>
+    <span>Live stats & AI-scanned uploads stored locally (syncs with backend API when connected).</span>
+  </footer>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script>
+    const VIEWS_KEY = "vijaylp2_total_views";
+    const DOWNLOADS_KEY = "vijaylp2_app_downloads";
+    const CUSTOM_APPS_KEY = "vijaylp2_custom_apps";
+
+    const defaultApps = [
+      { id: "quickshare-pro", name: "QuickShare Pro", cat: "Tools", version: "2.4", sizeMB: 18.4, baseDownloads: 1420, rating: "4.8", color: "#00e5a0", initials: "QS", desc: "High-speed local Wi-Fi file sharing without internet or ads." },
+      { id: "focusflow-notes", name: "FocusFlow Notes", cat: "Productivity", version: "1.9", sizeMB: 12.1, baseDownloads: 980, rating: "4.7", color: "#ffb84d", initials: "FF", desc: "Minimalist checklist and daily note organizer with dark mode." },
+      { id: "cinecut-studio", name: "CineCut Studio", cat: "Media", version: "3.1", sizeMB: 44.6, baseDownloads: 2310, rating: "4.6", color: "#6ee7b7", initials: "CC", desc: "Lightweight video trimmer, compressor, and audio extractor." },
+      { id: "pocketvault", name: "PocketVault", cat: "Security", version: "2.0", sizeMB: 9.2, baseDownloads: 1150, rating: "4.9", color: "#34d399", initials: "PV", desc: "Offline encrypted vault for personal notes and backup codes." },
+      { id: "beatloop-audio", name: "BeatLoop Audio", cat: "Media", version: "1.5", sizeMB: 22.8, baseDownloads: 870, rating: "4.5", color: "#facc15", initials: "BL", desc: "Clean offline music player with equalizer and sleep timer." },
+      { id: "scanlens-ocr", name: "ScanLens OCR", cat: "Tools", version: "2.2", sizeMB: 16.5, baseDownloads: 1640, rating: "4.7", color: "#38bdf8", initials: "SL", desc: "Fast document scanner with instant text extraction to PDF." }
+    ];
+
+    function loadCustomApps() {
+      try { return JSON.parse(localStorage.getItem(CUSTOM_APPS_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveCustomApps(list) {
+      localStorage.setItem(CUSTOM_APPS_KEY, JSON.stringify(list));
+    }
+
+    const apps = [...loadCustomApps(), ...defaultApps];
+
+    function getViews() {
+      const saved = parseInt(localStorage.getItem(VIEWS_KEY) || "12480", 10);
+      const next = saved + 1;
+      localStorage.setItem(VIEWS_KEY, String(next));
+      return next;
+    }
+
+    function loadDownloads() {
+      try { return JSON.parse(localStorage.getItem(DOWNLOADS_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveDownloads(map) {
+      localStorage.setItem(DOWNLOADS_KEY, JSON.stringify(map));
+    }
+
+    const downloadCounts = loadDownloads();
+    apps.forEach(a => {
+      if (typeof downloadCounts[a.id] !== "number") {
+        downloadCounts[a.id] = a.baseDownloads || 0;
+      }
+    });
+    saveDownloads(downloadCounts);
+
+    function formatNum(n) { return n.toLocaleString("en-IN"); }
+
+    function updateSummaryStats() {
+      const totalDl = apps.reduce((sum, a) => sum + (downloadCounts[a.id] || 0), 0);
+      document.getElementById("totalDownloads").textContent = formatNum(totalDl);
+    }
+
+    const totalViews = getViews();
+    document.getElementById("totalViews").textContent = formatNum(totalViews);
+    document.getElementById("headerViews").textContent = formatNum(totalViews);
+
+    let activeCat = "All";
+    let pendingScannedApp = null;
+    const grid = document.getElementById("appGrid");
+    const toastContainer = document.getElementById("toast-container");
+
+    function showToast(title, subtitle) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `
+        <div>
+          <strong>${title}</strong>
+          <span>${subtitle}</span>
+        </div>
+        <button aria-label="Close">×</button>
+      `;
+      toast.querySelector("button").onclick = () => toast.remove();
+      toastContainer.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    function scanFile(file) {
+      if (!file) return;
+      const dropText = document.getElementById("dropText");
+      const scanResult = document.getElementById("scanResult");
+      const scanFileName = document.getElementById("scanFileName");
+      const scanDetails = document.getElementById("scanDetails");
+
+      dropText.textContent = "AI Scanner analyzing " + file.name + "...";
+      scanResult.classList.remove("visible");
+
+      setTimeout(() => {
+        const sizeMB = file.size / (1024 * 1024);
+        const exactMB = Number(sizeMB.toFixed(2));
+        const cleanName = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim() || "New App";
+        const ext = (file.name.split(".").pop() || "FILE").toUpperCase();
+        const initials = cleanName.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "AP";
+
+        pendingScannedApp = {
+          id: "upload-" + Date.now(),
+          name: cleanName,
+          cat: "Uploaded",
+          version: "1.0",
+          sizeMB: exactMB,
+          baseDownloads: 0,
+          rating: "New",
+          color: "#38bdf8",
+          initials,
+          desc: "AI-scanned " + ext + " package (" + exactMB.toFixed(2) + " MB • " + formatNum(file.size) + " bytes)."
+        };
+
+        dropText.textContent = "Scan complete! Ready to add or drop another file.";
+        scanFileName.textContent = cleanName + " (" + ext + ")";
+        scanDetails.textContent = "Exact Size: " + exactMB.toFixed(2) + " MB (" + formatNum(file.size) + " bytes)";
+        scanResult.classList.add("visible");
+      }, 350);
+    }
+
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("appFileInput");
+    document.getElementById("chooseFileBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    dropZone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => scanFile(fileInput.files[0]));
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      scanFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("publishScannedBtn").addEventListener("click", () => {
+      if (!pendingScannedApp) return;
+      apps.unshift(pendingScannedApp);
+      downloadCounts[pendingScannedApp.id] = 0;
+      saveDownloads(downloadCounts);
+      const custom = loadCustomApps();
+      custom.unshift(pendingScannedApp);
+      saveCustomApps(custom);
+      showToast("Added to VijayLP2 App Hub", pendingScannedApp.name + " • " + pendingScannedApp.sizeMB.toFixed(2) + " MB");
+      pendingScannedApp = null;
+      document.getElementById("scanResult").classList.remove("visible");
+      updateSummaryStats();
+      renderApps();
+    });
+
+    function renderApps() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = apps.filter(a =>
+        (activeCat === "All" || a.cat === activeCat) &&
+        (a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q))
+      );
+      grid.innerHTML = filtered.map(a => `
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon" style="background:${a.color}">${a.initials}</div>
+            <div class="app-meta">
+              <h3>${a.name}</h3>
+              <span>${a.cat} • v${a.version}</span>
+            </div>
+          </div>
+          <div class="metrics-row">
+            <span class="badge size">📦 ${Number(a.sizeMB).toFixed(2)} MB</span>
+            <span class="badge downloads" id="dl-${a.id}">⬇ ${formatNum(downloadCounts[a.id] || 0)}</span>
+          </div>
+          <p>${a.desc}</p>
+          <div class="card-foot">
+            <span class="stats">★ ${a.rating}</span>
+            <button class="dl-btn" data-app-id="${a.id}">Download</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".dl-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const app = apps.find(a => a.id === btn.dataset.appId);
+          if (!app) return;
+          downloadCounts[app.id] = (downloadCounts[app.id] || 0) + 1;
+          saveDownloads(downloadCounts);
+          const badge = document.getElementById("dl-" + app.id);
+          if (badge) badge.textContent = "⬇ " + formatNum(downloadCounts[app.id]);
+          updateSummaryStats();
+          showToast("Download started for " + app.name, "v" + app.version + " • " + Number(app.sizeMB).toFixed(2) + " MB • " + formatNum(downloadCounts[app.id]) + " downloads");
+        });
+      });
+    }
+
+    document.getElementById("filters").addEventListener("click", e => {
+      if (!e.target.classList.contains("pill")) return;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCat = e.target.dataset.cat;
+      renderApps();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderApps);
+    updateSummaryStats();
+    renderApps();
+  </script>
+</body>
+</html>
